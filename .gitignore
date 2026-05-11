@@ -1,0 +1,131 @@
+# Compiled files
+*.pdb
+*.dll
+*.dylib
+*.so
+
+# Cargo
+/target/
+Cargo.lock
+**/*.rs.bk
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.sublime-project
+.sublime-workspace
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode-remote/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+ehthumbs.db
+
+# Testing
+coverage/
+*.lcov
+.nyc_output/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Distribution
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
+
+# Node (if used with frontend)
+node_modules/
+npm-debug.log
+yarn-error.log
+pnpm-error.log
+
+# Generated files
+generated/
+*.generated.rs
+
+# Documentation
+site/
+docs/_site/
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# IDE specific
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/*
+!.idea/runConfigurations
+
+# Rust specific
+*.rlib
+*.rmeta
+*.so
+*.dylib
+*.dll
+
+# Profiling
+*.prof
+perf.data
+perf.data.old
+flamegraph.svg
+
+# Security/Crypto
+*.pem
+*.key
+*.crt
+*.cert
+private_key*
+secret*
+
+# Build artifacts
+dist/
+build/
+*.wasm
+*.wasm.map

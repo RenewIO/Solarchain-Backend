@@ -1,0 +1,128 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: solarchain-postgres
+    environment:
+      POSTGRES_USER: solarchain
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: solarchain
+      PGUSER: solarchain
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U solarchain"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - solarchain
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: solarchain-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - solarchain
+
+  # Stellar Testnet Node (for local development reference)
+  # Optional: Use this for development
+  # stellar-core:
+  #   image: stellar/stellar-core:latest
+  #   environment:
+  #     - NETWORK=TESTNET
+  #   ports:
+  #     - "11626:11626"
+
+  # SolarChain Backend Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: solarchain-backend
+    environment:
+      RUST_LOG: debug
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8000
+      DATABASE_URL: postgresql://solarchain:password@postgres:5432/solarchain
+      REDIS_URL: redis://redis:6379
+      STELLAR_NETWORK: testnet
+      STELLAR_HORIZON_URL: https://horizon-testnet.stellar.org
+      SOROBAN_RPC_URL: https://soroban-testnet.stellar.org
+      JWT_SECRET: your-secret-key-change-in-production
+      CORS_ORIGINS: http://localhost:3000,http://localhost:3001
+      ENVIRONMENT: development
+    ports:
+      - "8000:8000"
+      - "9090:9090"  # Metrics port
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/target  # Exclude target from bind mount for build performance
+    command: cargo run --dev
+    networks:
+      - solarchain
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # PgAdmin for Database Management (optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: solarchain-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@renewio.dev
+      PGADMIN_DEFAULT_PASSWORD: admin
+      SCRIPT_NAME: /pgadmin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - solarchain
+    profiles:
+      - debug
+
+  # Redis Commander for Redis Management (optional)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: solarchain-redis-commander
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - solarchain
+    profiles:
+      - debug
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  solarchain:
+    driver: bridge
