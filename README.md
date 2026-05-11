@@ -301,13 +301,6 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for:
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
-## Roadmap
-
-- [ ] Phase 1: Core API & Campaign Management (Q1 2026)
-- [ ] Phase 2: Smart Contracts & Blockchain Integration (Q2 2026)
-- [ ] Phase 3: Analytics Dashboard & Leaderboards (Q3 2026)
-- [ ] Phase 4: Mobile & QR Payment Support (Q4 2026)
-- [ ] Phase 5: NFT Rewards & Gamification (2027)
 
 ## Maintainers
 
