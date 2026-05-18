@@ -41,7 +41,7 @@ jobs:
           --scan target/
 
     - name: Upload to GitHub Security tab
-      uses: github/codeql-action/upload-sarif@v2
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: reports/dependency-check-report.sarif
       if: always()
