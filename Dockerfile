@@ -1,5 +1,5 @@
 # Builder stage - compile the application
-FROM rust:1.75 as builder
+FROM rust:1.96 as builder
 
 WORKDIR /app
 
